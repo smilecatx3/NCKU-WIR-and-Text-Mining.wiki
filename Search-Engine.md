@@ -1,3 +1,5 @@
+This project implements a simple search engine.
+
 #### Library Dependencies
 
 - [Apache Commons Lang] (http://commons.apache.org/proper/commons-lang/)
@@ -43,7 +45,7 @@ Then you can set the dictionary path in the config file.
 
 <br/>
 
-#### Recommendation for SQL Environment Settings
+#### Recommended SQL Environment Settings
 
 In "my.ini":  <pre>
 max_allowed_packet = <b>500M</b>  <i># It's unrealistic. We set this value only for experimental use.</i>
