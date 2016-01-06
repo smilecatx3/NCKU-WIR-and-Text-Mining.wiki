@@ -71,3 +71,9 @@ Modify the "conf/server.xml" file to enable UTF-8 encoding for http GET method.
     connectionTimeout="20000"
     redirectPort="8443" /&gt;
 </pre>
+
+Your runtime JVM would be better to use UTF-8 encoding.  
+For example, if you use Tomcat in Windows, create a file "setenv.bat" in the Tomcat/bin directory with the following contents:  
+`set "JAVA_OPTS=%JAVA_OPTS% -Dfile.encoding=UTF8"`  
+  
+Also note that all the files indexed to the database are in UTF-8 encoding.
