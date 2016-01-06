@@ -76,3 +76,7 @@ It would be better if your runtime JVM use UTF-8 encoding. For example, if you u
 `set "JAVA_OPTS=%JAVA_OPTS% -Dfile.encoding=UTF8"`  
   
 Also note that all the files indexed to the database are in UTF-8 encoding.
+
+
+#### Known Issues
+- The negative sign is trimmed. So -10 will be 10, and some date format like 2016-01-01 is not supported.
