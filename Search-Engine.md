@@ -7,10 +7,10 @@ This project implements a simple search engine.
 - [Apache Commons Collections] (http://commons.apache.org/proper/commons-collections/)
 - [MySQL Connector/J] (https://dev.mysql.com/downloads/connector/j/)
 - [JSON] (https://github.com/douglascrockford/JSON-java)
-- [MMSeg] (https://github.com/chenlb/mmseg4j-core)
+- [mmseg4j] (https://github.com/chenlb/mmseg4j-core)
 - [JAWS] (http://lyle.smu.edu/~tspell/jaws/)
 
-You need to prepare the following files to use **MMSeg** and **JAWS** libraries:  
+You need to prepare the following files to use **mmseg4j** and **JAWS** libraries:  
 - [Chinese words database] (https://github.com/chenlb/mmseg4j-core)    
 You should download "chars.dic", "units.dic" and "words.dic".  
 Additionally, you need to append two lines "%" and "/" at the end of "units.dic".  
@@ -39,7 +39,7 @@ Then you can set the dictionary path in the config file.
   <tr align="center"> 
     <td> int </td> <td> char(45) </td>
     <td> int </td> <td> varchar(50) </td>
-    <td> int </td> <td> int </td> <td> double </td>
+    <td> int </td> <td> int </td> <td> float </td>
   </tr>
 </table>
 
@@ -54,7 +54,7 @@ query_cache_size = <b>100M</b>
 </pre>
   
 Remember to create indexes of all columns.  
-You can optionally create a compound index [word_id, doc_id] of term_frequency table for faster searches.
+You can optionally create a compound index [word_id, doc_id] of term_frequency table.
 
 **HINT**  
 [MySQL Workbench] (https://www.mysql.com/products/workbench/) is a great tool for managin database.  
@@ -77,6 +77,7 @@ It would be better if your runtime JVM use UTF-8 encoding. For example, if you u
   
 Also note that all the files indexed to the database are in UTF-8 encoding.
 
+<br/>
 
-#### Future works
-- The negative sign is trimmed by MMSEG. So -10 will be 10, and some date format like 2016-01-01 is not supported.
+#### Known Issues
+- Negative sign is trimmed by MMSEG. So -10 will be 10, and some date format like 2016-01-01 is not supported.
